@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1win — Твой бонус ждет!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0052ff;
+            --accent-gold: #ffcc00;
+            --success-green: #28a745;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Montserrat', sans-serif;
+            background: #060d1d url('https://www.transparenttextures.com/patterns/dark-matter.png');
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* --- ЭФФЕКТ СНЕГА --- */
+        #snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5; /* Поверх фона, но под карточкой */
+        }
+
+        .snowflake {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.6;
+            pointer-events: none;
+            filter: blur(1px);
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+        /* -------------------- */
+
+        .bg-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, rgba(0,82,255,0.2) 0%, rgba(0,0,0,0) 70%);
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+
+        .main-card {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 2.5rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        h1 {
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .highlight {
+            color: var(--accent-gold);
+            text-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+        }
+
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .bonus-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .bonus-val {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+        }
+
+        .promo-wrap {
+            margin: 20px 0;
+            background: #fff;
+            color: #000;
+            padding: 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .promo-wrap:active { transform: scale(0.95); }
+
+        .promo-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; opacity: 0.6; }
+        .promo-code { font-size: 1.8rem; font-weight: 900; letter-spacing: 2px; }
+
+        .cta-button {
+            display: block;
+            background: linear-gradient(180deg, #00c6ff 0%, #0072ff 100%);
+            color: white;
+            text-decoration: none;
+            padding: 22px;
+            border-radius: 20px;
+            font-size: 1.4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(0, 114, 255, 0.4);
+            transition: 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0, 114, 255, 0.6); }
+
+        .live-win {
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: #aaa;
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .dot { height: 8px; width: 8px; background-color: #28a745; border-radius: 50%; display: inline-block; margin-right: 5px; animation: blink 1s infinite; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+        .timer { font-size: 0.9rem; margin-top: 15px; color: #ff4444; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<div id="snow-container"></div>
+
+<div class="main-card">
+    <div class="logo">1WIN</div>
+    
+    <h1>ТВОЙ <span class="highlight">EXCLUSIVE</span> ПАКЕТ БОНУСОВ</h1>
+    
+    <div class="bonus-grid">
+        <div class="bonus-item">
+            <span class="bonus-val">+500%</span>
+            <span>к депу на пополнение</span>
+        </div>
+        <div class="bonus-item">
+            <span class="bonus-val">70 FS</span>
+            <span>фриспинов</span>
+        </div>
+    </div>
+
+    <p style="font-size: 0.9rem; opacity: 0.8;">Нажми на промокод, чтобы скопировать:</p>
+    
+    <div class="promo-wrap" onclick="copyPromo()">
+        <div class="promo-label">Ваш личный промокод</div>
+        <div class="promo-code" id="pcode">AVIA570</div>
+    </div>
+
+    <a href="https://lkvn.cc/41d57e" class="cta-button">ПОЛУЧИТЬ ВСЁ</a>
+
+    <div class="timer">Предложение истекает через: <span id="time">04:59</span></div>
+
+    <div class="live-win">
+        <span class="dot"></span> Сейчас выигрывают: <span id="win-user">User442...</span> <span class="highlight">14,400₽</span> в Aviator
+    </div>
+</div>
+
+<script>
+    // Логика снега
+    function createSnowflake() {
+        const container = document.getElementById('snow-container');
+        const flake = document.createElement('div');
+        const size = Math.random() * 4 + 2 + 'px';
+        const left = Math.random() * 100 + 'vw';
+        const duration = Math.random() * 3 + 4 + 's';
+        const opacity = Math.random();
+
+        flake.classList.add('snowflake');
+        flake.style.width = size;
+        flake.style.height = size;
+        flake.style.left = left;
+        flake.style.top = '-10px';
+        flake.style.opacity = opacity;
+        flake.style.animationDuration = duration;
+
+        container.appendChild(flake);
+
+        setTimeout(() => {
+            flake.remove();
+        }, parseFloat(duration) * 1000);
+    }
+    
+    // Создавать снежинку каждые 150мс
+    setInterval(createSnowflake, 150);
+
+    // Копирование
+    function copyPromo() {
+        const code = document.getElementById('pcode').innerText;
+        navigator.clipboard.writeText(code);
+        alert('Промокод скопирован! Вставь его при регистрации.');
+    }
+
+    // Таймер
+    function startTimer(duration, display) {
+        var timer = duration, minutes, seconds;
+        setInterval(function () {
+            minutes = parseInt(timer / 60, 10);
+            seconds = parseInt(timer % 60, 10);
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+            display.textContent = minutes + ":" + seconds;
+            if (--timer < 0) timer = duration;
+        }, 1000);
+    }
+
+    // Статистика
+    const users = ['Maks_99', 'Ivan_K', 'Dmitry_Win', 'Lucky_Girl', 'Player_1k'];
+    setInterval(() => {
+        const user = users[Math.floor(Math.random() * users.length)];
+        const sum = Math.floor(Math.random() * (50000 - 1000) + 1000);
+        document.getElementById('win-user').innerHTML = `${user}... <span class="highlight">${sum}₽</span>`;
+    }, 4000);
+
+    window.onload = function () {
+        startTimer(300, document.querySelector('#time'));
+    };
+</script>
+
+</body>
+</html>
